@@ -1,26 +1,28 @@
-package com.android.myapplication
+package com.ishacker.tranflashcontrol
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.graphics.drawable.Icon
+import android.content.Context
+import android.hardware.camera2.CameraManager
 
 class FlashlightQSTileService : TileService() {
 
-    // Called when the user adds your tile.
+
     override fun onTileAdded() {
         super.onTileAdded()
     }
-    // Called when your app can update your tile.
+
     override fun onStartListening() {
         super.onStartListening()
     }
 
-    // Called when your app can no longer update your tile.
+
     override fun onStopListening() {
         super.onStopListening()
     }
 
-    // Called when the user taps on your tile in an active or inactive state.
+
     override fun onClick() {
         super.onClick()
         qsTile.state = if (qsTile.state == Tile.STATE_ACTIVE) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE
@@ -34,17 +36,17 @@ class FlashlightQSTileService : TileService() {
         }
         qsTile.updateTile()
     }
-    // Called when the user removes your tile.
+
     override fun onTileRemoved() {
         super.onTileRemoved()
     }
 
-    fun openFlashLight(view: View) {
+    fun openFlashLight() {
         val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val cameraId = cameraManager.cameraIdList[1]
         cameraManager.setTorchMode(cameraId, true)
     }
-    fun closeFlashLight(view: View) {
+    fun closeFlashLight() {
         val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val cameraId = cameraManager.cameraIdList[1]
         cameraManager.setTorchMode(cameraId, false)

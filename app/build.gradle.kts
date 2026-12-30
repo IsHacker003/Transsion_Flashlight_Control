@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace = "com.ishacker.tranflashcontrol"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.ishacker.tranflashcontrol"
         minSdk = 28
-        targetSdk = 36
-        versionCode = 5
-        versionName = "1.4"
+        targetSdk = 37
+        versionCode = 6
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
