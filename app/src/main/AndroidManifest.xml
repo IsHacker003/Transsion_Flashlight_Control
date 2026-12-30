@@ -20,7 +20,7 @@
         android:theme="@style/Theme.AppCompat.DayNight"
         android:directBootAware="true">
         <service
-            android:name=".FlashLightQSTileService"
+            android:name=".FlashlightQSTileService"
             android:exported="true"
             android:label="Front Flashlight"
             android:icon="@drawable/f_flashlight_off"
