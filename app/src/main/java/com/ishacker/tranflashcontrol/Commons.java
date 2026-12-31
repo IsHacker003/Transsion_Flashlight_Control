@@ -1,6 +1,7 @@
 package com.ishacker.tranflashcontrol;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class Commons {
@@ -21,5 +22,9 @@ public class Commons {
         }
 
         return propertyValue;
+    }
+
+    public static void ToggleOTG(int mode) throws IOException {
+        Runtime.getRuntime().exec("su -c setprop persist.sys.tran.otg.preference "+mode+" && su -c echo "+mode+" > /sys/devices/platform/tran_charger/OTG_CTL");
     }
 }

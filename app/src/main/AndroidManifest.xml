@@ -16,8 +16,6 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.DayNight"
         android:directBootAware="true">
         <service
             android:name=".FlashlightQSTileService"
@@ -31,16 +29,18 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
-        <activity
-            android:name=".OtgActivity"
+        <service
+            android:name=".OtgQSTileService"
             android:exported="true"
-            android:label="@string/app_label"
-            android:theme="@style/Theme.AppCompat.DayNight">
+            android:label="OTG"
+            android:icon="@drawable/otg_off"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
-        </activity>
+        </service>
         <receiver android:name=".OtgReceiver"
             android:permission="android.permission.RECEIVE_BOOT_COMPLETED"
             android:exported="true"

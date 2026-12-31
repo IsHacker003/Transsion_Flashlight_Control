@@ -26,7 +26,6 @@ class FlashlightQSTileService : TileService() {
     override fun onClick() {
         super.onClick()
         qsTile.state = if (qsTile.state == Tile.STATE_ACTIVE) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE
-        qsTile.contentDescription = if (qsTile.state == Tile.STATE_ACTIVE) "On" else "Off"
         qsTile.icon = if (qsTile.state == Tile.STATE_ACTIVE) Icon.createWithResource(this,R.drawable.f_flashlight_on) else Icon.createWithResource(this,R.drawable.f_flashlight_off)
         if (qsTile.state == Tile.STATE_ACTIVE) {
             openFlashLight()
