@@ -13,12 +13,14 @@ class OtgQSTileService : TileService() {
         super.onTileAdded()
         qsTile.state = if (getSystemProperty("persist.sys.tran.otg.preference") == "1") Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         qsTile.icon = if (qsTile.state == Tile.STATE_ACTIVE) Icon.createWithResource(this,R.drawable.otg_on) else Icon.createWithResource(this,R.drawable.otg_off)
+        qsTile.updateTile()
     }
 
     override fun onStartListening() {
         super.onStartListening()
         qsTile.state = if (getSystemProperty("persist.sys.tran.otg.preference") == "1") Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         qsTile.icon = if (qsTile.state == Tile.STATE_ACTIVE) Icon.createWithResource(this,R.drawable.otg_on) else Icon.createWithResource(this,R.drawable.otg_off)
+        qsTile.updateTile()
     }
 
 
