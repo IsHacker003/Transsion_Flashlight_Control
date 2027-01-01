@@ -33,7 +33,7 @@
             android:name=".OtgQSTileService"
             android:exported="true"
             android:label="OTG"
-            android:icon="@drawable/otg_off"
+            android:icon="@drawable/otg_on"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />

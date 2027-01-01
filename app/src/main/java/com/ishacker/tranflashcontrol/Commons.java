@@ -27,4 +27,15 @@ public class Commons {
     public static void ToggleOTG(int mode) throws IOException {
         Runtime.getRuntime().exec("su -c setprop persist.sys.tran.otg.preference "+mode+" && su -c echo "+mode+" > /sys/devices/platform/tran_charger/OTG_CTL");
     }
+
+    public static boolean hasRootAccess() {
+        try {
+            java.util.Scanner s = new java.util.Scanner(Runtime.getRuntime().exec(new String[]{"su","-c","cd / && ls"}).getInputStream()).useDelimiter("\\A");
+            return !(s.hasNext() ? s.next() : "").isEmpty();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
 }
