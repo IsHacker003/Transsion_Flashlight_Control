@@ -3,8 +3,8 @@ package com.ishacker.tranflashcontrol
 import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import com.ishacker.tranflashcontrol.Commons.ReadOTGMode
 import com.ishacker.tranflashcontrol.Commons.ToggleOTG
-import com.ishacker.tranflashcontrol.Commons.getSystemProperty
 import com.ishacker.tranflashcontrol.Commons.hasRootAccess
 
 class OtgQSTileService : TileService() {
@@ -14,7 +14,7 @@ class OtgQSTileService : TileService() {
         super.onTileAdded()
         if (hasRootAccess()) {
             qsTile.state =
-                if (getSystemProperty("persist.sys.tran.otg.preference") == "1") Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+                if (ReadOTGMode()) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             qsTile.icon = if (qsTile.state == Tile.STATE_ACTIVE) Icon.createWithResource(
                 this,
                 R.drawable.otg_on
@@ -37,7 +37,7 @@ class OtgQSTileService : TileService() {
         }
         else {
             qsTile.state =
-                if (getSystemProperty("persist.sys.tran.otg.preference") == "1") Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+                if (ReadOTGMode()) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             qsTile.icon = if (qsTile.state == Tile.STATE_ACTIVE) Icon.createWithResource(
                 this,
                 R.drawable.otg_on
