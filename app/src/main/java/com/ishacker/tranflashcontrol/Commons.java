@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class Commons {
+    public static final String propName = "persist.sys.tran.otg.preference";
+    public static final String rootNeededText = "Root needed";
+    public static final String filePath = "/sys/devices/platform/tran_charger/OTG_CTL";
     public static String getSystemProperty(String propertyName) {
         String propertyValue = "";
 
@@ -25,7 +28,7 @@ public class Commons {
     }
 
     public static void ToggleOTG(int mode) throws IOException {
-        Runtime.getRuntime().exec("su -c setprop persist.sys.tran.otg.preference "+mode+" && su -c echo "+mode+" > /sys/devices/platform/tran_charger/OTG_CTL");
+        Runtime.getRuntime().exec("su -c setprop "+propName+" "+mode+" && su -c echo "+mode+" > "+filePath);
     }
 
     public static boolean ReadOTGMode() {
@@ -33,7 +36,7 @@ public class Commons {
         String OtgMode;
 
         try {
-            Process getPropProcess = Runtime.getRuntime().exec("su -c cat /sys/devices/platform/tran_charger/OTG_CTL");
+            Process getPropProcess = Runtime.getRuntime().exec("su -c cat "+filePath);
 
             BufferedReader osRes =
                     new BufferedReader(new InputStreamReader(getPropProcess.getInputStream()));

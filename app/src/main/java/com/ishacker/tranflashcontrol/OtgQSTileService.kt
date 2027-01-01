@@ -6,6 +6,7 @@ import android.service.quicksettings.TileService
 import com.ishacker.tranflashcontrol.Commons.ReadOTGMode
 import com.ishacker.tranflashcontrol.Commons.ToggleOTG
 import com.ishacker.tranflashcontrol.Commons.hasRootAccess
+import com.ishacker.tranflashcontrol.Commons.rootNeededText
 
 class OtgQSTileService : TileService() {
 
@@ -23,7 +24,7 @@ class OtgQSTileService : TileService() {
         }
         else {
             qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.stateDescription = "Root needed"
+            qsTile.stateDescription = rootNeededText
             qsTile.updateTile()
         }
     }
@@ -32,7 +33,7 @@ class OtgQSTileService : TileService() {
         super.onStartListening()
         if (!(hasRootAccess())) {
             qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.stateDescription = "Root needed"
+            qsTile.stateDescription = rootNeededText
             qsTile.updateTile()
         }
         else {
